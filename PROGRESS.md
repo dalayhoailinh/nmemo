@@ -1,6 +1,6 @@
 # Tiến độ — nmemo
 
-Cập nhật: 2026-11-02
+Cập nhật: 2026-11-24
 
 ## Bối cảnh
 
@@ -24,6 +24,9 @@ Cập nhật: 2026-11-02
     17 giây với 59 MB). Kho thật đã nhập sẵn nên không gặp lại.
   - Ba file `subagents/workflows/*/journal.jsonl` bị nhập thành phiên rỗng (`?`, 0 lượt hỏi). Chúng
     không có timestamp nên lấy giờ nhập làm giờ phiên và đứng đầu danh sách phiên.
+  - Chat tab của app desktop không dùng plugin, chỉ đọc `mcpServers` trong
+    `%LOCALAPPDATA%\Claude-Data\claude_<id>\claude_desktop_config.json`. `%APPDATA%\Claude` là
+    chỗ cũ, app bản này không đọc nữa. `bin/install-desktop.ps1` đã ghi vào đúng chỗ (2026-11-24).
 
 ## Chặng đường
 
@@ -45,6 +48,10 @@ Dùng nmemo hằng ngày trên máy này · XONG khi: một phiên mới trong a
   Chưa chạy phiên nào với model thật kể từ khi cài.
 
 ## Hàng đợi
+
+0. Nối Chat tab: đã ghi `nmemo` vào config của app (nhánh `fix/desktop-config-path`). Còn: thoát
+   hẳn app rồi mở lại, kiểm trong Settings → Developer, hỏi Chat một câu về phiên cũ. Sau đó thử
+   Cowork theo ba điểm kiểm tra trong README.
 
 1. Quyết định có bật tiêu hóa không (xóa `NMEMO_DIGEST` khỏi `~/.claude/settings.json`).
 2. Commit phần sửa: test CRLF, `fs_path`, README, file này.
